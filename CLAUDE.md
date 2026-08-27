@@ -114,6 +114,8 @@
 - **本机落点**：clone 到 `~/Documents/FDE/_cloud/`，仓库根目录内容即为同步载荷。
 - **为什么隔离到 `_cloud/` 子目录**：会话内习惯用 `git add -A` 提交；若把 git 直接挂在 `~/Documents/FDE/` 根上，会把全部历史项目与客户材料一次性 stage 并推送。隔离后 git 工作区只含云端产出，物理杜绝误推。
 - **云端会话纪律**：产出写入仓库工作区 → commit → push；结束前确认已推送。本机 `cd ~/Documents/FDE/_cloud && git pull` 取件。
+- **本机自动拉取**：`~/Library/LaunchAgents/com.yunhimiura.fde-sync.plist`（launchd，每 300 秒执行 `_cloud/scripts/fde-sync-pull.sh`，只做 `git pull --ff-only`，拉到新内容弹 macOS 通知，离线静默跳过）。安装脚本 `_cloud/scripts/install-autosync.sh`；日志 `~/Library/Logs/fde-sync.log`。云端 push 后最多 5 分钟本机自动到件，无需手动操作。
+- **单文件急件**：需要立刻拿到某个文件时，云端会话可用 `SendUserFile` 直接把文件送进对话下载，不必等定时任务。
 - **安全红线**：同步仓库必须保持 private；客户真实数据、合同／财务信息、未授权案例素材、各类 token 与密码一律不进仓库（见五）。
 
 ---

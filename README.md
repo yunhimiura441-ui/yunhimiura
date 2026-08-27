@@ -30,7 +30,31 @@ mkdir -p ~/Documents/FDE
 git clone https://github.com/yunhimiura441-ui/fde-sync.git ~/Documents/FDE/_cloud
 ```
 
-## 日常取件
+## 自动同步（推荐）
+
+云端容器无法主动写本机磁盘，所以「自动」由 Mac 主动定时拉取实现。
+装一个 launchd 定时任务，每 5 分钟 `git pull` 一次，云端 push 后最多 5 分钟文件自己出现，
+拉到新内容时弹 macOS 通知。
+
+```bash
+bash ~/Documents/FDE/_cloud/scripts/install-autosync.sh
+```
+
+| 操作 | 命令 |
+| --- | --- |
+| 立即同步一次 | `launchctl kickstart -k gui/$(id -u)/com.yunhimiura.fde-sync` |
+| 查看日志 | `tail -f ~/Library/Logs/fde-sync.log` |
+| 暂停 | `launchctl bootout gui/$(id -u)/com.yunhimiura.fde-sync` |
+| 彻底卸载 | 上一条 + `rm ~/Library/LaunchAgents/com.yunhimiura.fde-sync.plist` |
+
+**认证**：无人值守 pull 建议用 SSH（`git@github.com:...`），密钥不带口令，或在
+`~/.ssh/config` 配 `AddKeysToAgent yes` + `UseKeychain yes`。用 HTTPS 则依赖
+osxkeychain 凭据助手，首次手动 pull 存下凭据后 launchd 任务才能免密。
+
+脚本行为：只做 `git pull --ff-only`，绝不覆盖本地改动；本地有冲突或未提交改动时
+只记日志并弹通知，不做任何破坏性操作；离线时静默跳过，下次再试。
+
+## 手动取件
 
 ```bash
 cd ~/Documents/FDE/_cloud && git pull
