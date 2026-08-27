@@ -94,7 +94,33 @@
 
 ---
 
-## 九、关联索引
+## 九、产出文件存放规范与云端同步（永久记忆）
+
+> 2026-08-27 用户确认：所有生成的文件统一收进 `~/Documents/FDE/`，作为长期可检索的产出库。
+
+### 落盘规则
+
+- **唯一落盘根目录**：`~/Documents/FDE/`。任何会话生成的文件——PPT 工程、原型站、演示系统、脚本、数据文件、导出件、调研笔记、会议纪要——一律放在该目录下；不散落到桌面、下载目录、`/tmp` 或仓库根目录。
+- **按项目建子目录**：`~/Documents/FDE/<项目名>/`，沿用既有前缀约定——PPT 工程用 `ppt_build_*`，生态渠道相关资产用 `eco_partnerships_*`（见四·英文译法）；无明确项目归属的零散产出统一放 `notes/`。
+- **临时／中间文件**放在对应项目子目录下的 `_tmp/`，任务结束即清理；不写系统临时目录。
+- **canonical 版本保护**：新版本另起文件名或版本号子目录，绝不覆盖 canonical 版本与用户手工修改版（见二·3）。
+- **交付件收口**：目录里可以留 QA 渲染产物（PDF／JPG／截图），但对外只交付最终产物（PPT 只给 `.pptx`），不把中间件当交付件（见三）。
+
+### 云端会话同步机制
+
+云端容器（Claude Code on the web）碰不到本机磁盘，iCloud／AirDrop 均不可用，**git push → 本机 pull 是唯一传输通道**；容器回收后未推送的文件全部丢失。
+
+- **专用同步仓库**：`yunhimiura441-ui/fde-sync`（**private**，2026-08-27 用户决定另建专用仓库，与早期的公开仓库 `yunhimiura441-ui/yunhimiura` 切割）。
+- **本机落点**：clone 到 `~/Documents/FDE/_cloud/`，仓库根目录内容即为同步载荷。
+- **为什么隔离到 `_cloud/` 子目录**：会话内习惯用 `git add -A` 提交；若把 git 直接挂在 `~/Documents/FDE/` 根上，会把全部历史项目与客户材料一次性 stage 并推送。隔离后 git 工作区只含云端产出，物理杜绝误推。
+- **云端会话纪律**：产出写入仓库工作区 → commit → push；结束前确认已推送。本机 `cd ~/Documents/FDE/_cloud && git pull` 取件。
+- **本机自动拉取**：`~/Library/LaunchAgents/com.yunhimiura.fde-sync.plist`（launchd，每 300 秒执行 `_cloud/scripts/fde-sync-pull.sh`，只做 `git pull --ff-only`，拉到新内容弹 macOS 通知，离线静默跳过）。安装脚本 `_cloud/scripts/install-autosync.sh`；日志 `~/Library/Logs/fde-sync.log`。云端 push 后最多 5 分钟本机自动到件，无需手动操作。
+- **单文件急件**：需要立刻拿到某个文件时，云端会话可用 `SendUserFile` 直接把文件送进对话下载，不必等定时任务。
+- **安全红线**：同步仓库必须保持 private；客户真实数据、合同／财务信息、未授权案例素材、各类 token 与密码一律不进仓库（见五）。
+
+---
+
+## 十、关联索引
 
 - 03-工作流程／工作流程索引
 - 05-跨会话记忆／记忆索引
