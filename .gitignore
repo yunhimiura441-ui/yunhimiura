@@ -1,0 +1,19 @@
+# 系统
+.DS_Store
+Thumbs.db
+
+# 依赖与构建
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+dist/
+build/
+
+# 临时／中间件（见 CLAUDE.md 第九节）
+_tmp/
+*.log
+.~lock.*#
+
+# 大体积 QA 渲染产物：内部核对用，不入库
+qa_render/
